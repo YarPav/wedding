@@ -84,11 +84,11 @@
         h += field('a' + i + '.last', a.last, 'Фамилия', 'autocomplete="' + (i ? 'off' : 'family-name') + '" maxlength="60" required', 'half');
         if (yesA) {
           h += area('a' + i + '.allergy', a.allergy, 'Есть ли аллергии?');
-          h += choice('a' + i + '.alcohol', a.alcohol, [['yes', 'да, пью'], ['no', 'нет, не пью']], 'Пьете ли вы алкоголь?');
+          h += choice('a' + i + '.alcohol', a.alcohol, [['yes', 'да, пью'], ['no', 'нет, не пью']], 'Пьёте ли вы алкоголь?');
         }
         h += '</div>';
       });
-      if (yesA) h += choice('transport', S.transport, many ? [['transfer', 'воспользуемся трансфером'], ['self', 'доберёмся сами']] : [['transfer', 'воспользуюсь трансфером'], ['self', 'я доберусь сам']], 'Как будете добираться?');
+      if (yesA) h += choice('transport', S.transport, many ? [['transfer', 'воспользуемся трансфером'], ['self', 'доберёмся сами']] : [['transfer', 'воспользуюсь трансфером'], ['self', 'доберусь самостоятельно']], 'Как будете добираться?');
     }
     h += '</div>';
     if (yesA) {
@@ -99,7 +99,7 @@
           h += '<div class="guest" data-c="' + i + '"><p class="who">Ребёнок' + (S.children.length > 1 ? ' ' + (i + 1) : '') + '</p>';
           h += field('c' + i + '.first', c.first, 'Имя', 'autocomplete="off" maxlength="60" required', 'half');
           h += field('c' + i + '.age', c.age, 'Возраст, лет', 'inputmode="numeric" maxlength="2" required', 'half');
-          h += area('c' + i + '.allergy', c.allergy, 'Есть ли аллергии у ребенка?');
+          h += area('c' + i + '.allergy', c.allergy, 'Есть ли аллергии у ребёнка?');
           h += '</div>';
         });
       }
