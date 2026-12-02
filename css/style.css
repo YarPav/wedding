@@ -272,6 +272,12 @@ html.intro:not(.media) .torn { background-image: none; }
   .leaf-a { width: 420px; } .leaf-b { width: 420px; }
 }
 
+/* ---------- фото концепции разъезжаются из центра, листья и цветы с параллаксом ---------- */
+.collage .ph { transition: none; }
+.collage .ph:not(.go) { opacity: 0; }
+.collage .ph.go { transition: transform 1.3s cubic-bezier(.16, .84, .3, 1) var(--d, 0s), opacity .45s ease var(--d, 0s); }
+.par { will-change: transform; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   main { transition: none; }

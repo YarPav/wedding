@@ -113,7 +113,7 @@
     if (done) return; done = true;
     pose(END + 1); root.classList.add('ready'); window.openSite();
     removeEventListener('touchmove', block); removeEventListener('wheel', block);
-    startMap(); opened();
+    startMap(); startFx(); opened();
   }
 
   // 1. конверт и его содержимое
@@ -141,7 +141,7 @@
     return t.then(function () {
       return queue(list, 3, function (im) {
         return load(DIR + im.dataset.img + '.webp', 20).then(function (u) {
-          isOpen.then(function () { return show(im, u); }).then(function () { im.classList.add('on'); });
+          isOpen.then(function () { return show(im, u); }).then(function () { im.classList.add('on'); im.dispatchEvent(new Event('shown')); });
         }, function () {});
       });
     });
@@ -208,5 +208,58 @@
     if (!('IntersectionObserver' in window)) return load();
     var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '400px' });
     io.observe(m);
+  }
+
+  /* ---------- фото концепции разъезжаются из центра коллажа, листья и цветы с параллаксом ---------- */
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function startFx() {
+    var cols = Array.prototype.slice.call(document.querySelectorAll('.collage'));
+    if (calm || !('IntersectionObserver' in window)) {
+      cols.forEach(function (c) { Array.prototype.forEach.call(c.querySelectorAll('.ph'), function (im) { im.classList.add('go'); }); });
+    } else {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); spread(e.target); } });
+      }, { threshold: .3 });
+      cols.forEach(function (c) { io.observe(c); });
+    }
+    if (!calm) parallax();
+  }
+
+  function spread(col) {
+    var ph = Array.prototype.slice.call(col.querySelectorAll('.ph')), went = false;
+    function go(list) {
+      var r = col.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      list.forEach(function (im) {
+        var i = ph.indexOf(im), b = im.getBoundingClientRect();
+        var dx = (cx - b.left - b.width / 2) * .85, dy = (cy - b.top - b.height / 2) * .85, a = (i % 2 ? 1 : -1) * (5 + i * 3);
+        im.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(.5) rotate(' + a + 'deg)';
+        im.style.setProperty('--d', went ? '0s' : (i * .12) + 's');
+      });
+      void col.offsetWidth; // зафиксировать стартовое положение, затем включить переход
+      list.forEach(function (im) { im.classList.add('go'); im.style.transform = ''; });
+    }
+    function ready() { return ph.filter(function (im) { return im.classList.contains('on') && !im.classList.contains('go'); }); }
+    function start() { if (went) return; go(ready()); went = true; }
+    // ждём, пока загрузятся все фото коллажа, но не дольше 2,5 с; опоздавшие разъедутся по одному
+    ph.forEach(function (im) {
+      im.addEventListener('shown', function () { if (went) go([im]); else if (ready().length === ph.length) start(); });
+    });
+    if (ready().length === ph.length) start(); else setTimeout(start, 2500);
+  }
+
+  function parallax() {
+    var par = Array.prototype.slice.call(document.querySelectorAll('.par')), busy = false;
+    function update() {
+      busy = false;
+      var vh = innerHeight;
+      par.forEach(function (el) {
+        var p = el.parentElement.getBoundingClientRect();
+        if (p.bottom < -300 || p.top > vh + 300) return;
+        var y = Math.max(-60, Math.min(60, (p.top + p.height / 2 - vh / 2) * +el.dataset.speed));
+        el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+      });
+    }
+    function req() { if (!busy) { busy = true; requestAnimationFrame(update); } }
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); update();
   }
 })();
