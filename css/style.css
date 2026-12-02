@@ -64,7 +64,7 @@ html.intro:not(.media) .torn { background-image: none; }
 .names span { position: absolute; white-space: nowrap; }
 .names span:first-child { left: 68px; top: 0; }
 .names span:last-child { left: 0; top: 88px; }
-.names p { position: absolute; left: 151px; top: 72px; font: 400 37px/42px Denistina, cursive; letter-spacing: 0; }
+.names p { position: absolute; left: 146px; top: 42px; line-height: 1; letter-spacing: 0; }
 .info .torn-a { top: 219px; }
 .date { font-size: var(--title); line-height: 28px; margin-top: 87px; }
 .place { margin-top: 7px; }
@@ -201,7 +201,7 @@ html.intro:not(.media) .torn { background-image: none; }
   .info { padding-bottom: 80px; }
   .names { font-size: min(104px, 11.4vw); line-height: 1.15; height: auto; width: auto; display: flex; align-items: baseline; justify-content: center; gap: 3vw; padding: 24px 0 72px; }
   .names span, .names p { position: static; }
-  .names p { font-size: 28px; }
+  .names p { font-size: .85em; }
   .info .torn-a { top: 200px; }
   .date { margin-top: 64px; line-height: 1.2; font-size: 34px; }
   .btn { width: 230px; min-height: 54px; border-radius: 27px; font-size: 18px; }
@@ -277,12 +277,12 @@ html.intro:not(.media) .torn { background-image: none; }
 .collage .ph:not(.go) { opacity: 0; }
 .collage .ph.go { transition: transform 1.3s cubic-bezier(.16, .84, .3, 1) var(--d, 0s), opacity .45s ease var(--d, 0s); }
 /* лёгкое парение: своё свойство translate/rotate, не мешает transform разлёта */
-.float { animation: float var(--fd, 6s) ease-in-out var(--fl, 0s) infinite alternate; }
-.float:nth-of-type(2n) { --fd: 7.5s; --fl: -2s; --fa: -1; }
-.float:nth-of-type(3n) { --fd: 5.5s; --fl: -4s; }
+.float { animation: float var(--fd, 3.6s) ease-in-out var(--fl, 0s) infinite alternate; }
+.float:nth-of-type(2n) { --fd: 4.4s; --fl: -2s; --fa: -1; }
+.float:nth-of-type(3n) { --fd: 3.1s; --fl: -1.5s; }
 @keyframes float {
   from { translate: 0 0; rotate: 0deg; }
-  to { translate: calc(4px * var(--fa, 1)) -10px; rotate: calc(3deg * var(--fa, 1)); }
+  to { translate: calc(9px * var(--fa, 1)) -22px; rotate: calc(7deg * var(--fa, 1)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
