@@ -64,7 +64,7 @@ html.intro:not(.media) .torn { background-image: none; }
 .names span { position: absolute; white-space: nowrap; }
 .names span:first-child { left: 68px; top: 0; }
 .names span:last-child { left: 0; top: 88px; }
-.names small { position: absolute; left: 151px; top: 72px; font: 400 37px/42px Denistina, cursive; letter-spacing: 0; }
+.names p { position: absolute; left: 151px; top: 72px; font: 400 37px/42px Denistina, cursive; letter-spacing: 0; }
 .info .torn-a { top: 219px; }
 .date { font-size: var(--title); line-height: 28px; margin-top: 87px; }
 .place { margin-top: 7px; }
@@ -200,8 +200,8 @@ html.intro:not(.media) .torn { background-image: none; }
   :root { --text: 21px; --text-lh: 1.2; --title: 30px; --script: 58px; --u: 1.35px; }
   .info { padding-bottom: 80px; }
   .names { font-size: min(104px, 11.4vw); line-height: 1.15; height: auto; width: auto; display: flex; align-items: baseline; justify-content: center; gap: 3vw; padding: 24px 0 72px; }
-  .names span, .names small { position: static; }
-  .names small { font-size: 28px; }
+  .names span, .names p { position: static; }
+  .names p { font-size: 28px; }
   .info .torn-a { top: 200px; }
   .date { margin-top: 64px; line-height: 1.2; font-size: 34px; }
   .btn { width: 230px; min-height: 54px; border-radius: 27px; font-size: 18px; }
@@ -276,10 +276,17 @@ html.intro:not(.media) .torn { background-image: none; }
 .collage .ph { transition: none; }
 .collage .ph:not(.go) { opacity: 0; }
 .collage .ph.go { transition: transform 1.3s cubic-bezier(.16, .84, .3, 1) var(--d, 0s), opacity .45s ease var(--d, 0s); }
-.par { will-change: transform; }
+/* лёгкое парение: своё свойство translate/rotate, не мешает transform разлёта */
+.float { animation: float var(--fd, 6s) ease-in-out var(--fl, 0s) infinite alternate; }
+.float:nth-of-type(2n) { --fd: 7.5s; --fl: -2s; --fa: -1; }
+.float:nth-of-type(3n) { --fd: 5.5s; --fl: -4s; }
+@keyframes float {
+  from { translate: 0 0; rotate: 0deg; }
+  to { translate: calc(4px * var(--fa, 1)) -10px; rotate: calc(3deg * var(--fa, 1)); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   main { transition: none; }
-  .arrow svg { animation: none; }
+  .arrow svg, .float { animation: none; }
 }

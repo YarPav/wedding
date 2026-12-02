@@ -210,7 +210,7 @@
     io.observe(m);
   }
 
-  /* ---------- фото концепции разъезжаются из центра коллажа, листья и цветы с параллаксом ---------- */
+  /* ---------- фото концепции разъезжаются из центра коллажа, цветы вместе с ними ---------- */
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function startFx() {
     var cols = Array.prototype.slice.call(document.querySelectorAll('.collage'));
@@ -222,7 +222,6 @@
       }, { threshold: .3 });
       cols.forEach(function (c) { io.observe(c); });
     }
-    if (!calm) parallax();
   }
 
   function spread(col) {
@@ -245,21 +244,5 @@
       im.addEventListener('shown', function () { if (went) go([im]); else if (ready().length === ph.length) start(); });
     });
     if (ready().length === ph.length) start(); else setTimeout(start, 2500);
-  }
-
-  function parallax() {
-    var par = Array.prototype.slice.call(document.querySelectorAll('.par')), busy = false;
-    function update() {
-      busy = false;
-      var vh = innerHeight;
-      par.forEach(function (el) {
-        var p = el.parentElement.getBoundingClientRect();
-        if (p.bottom < -300 || p.top > vh + 300) return;
-        var y = Math.max(-60, Math.min(60, (p.top + p.height / 2 - vh / 2) * +el.dataset.speed));
-        el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
-      });
-    }
-    function req() { if (!busy) { busy = true; requestAnimationFrame(update); } }
-    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); update();
   }
 })();
