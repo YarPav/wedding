@@ -213,6 +213,7 @@
   /* ---------- фото концепции разъезжаются из центра коллажа, цветы вместе с ними ---------- */
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function startFx() {
+    reveal();
     var cols = Array.prototype.slice.call(document.querySelectorAll('.collage'));
     if (calm || !('IntersectionObserver' in window)) {
       cols.forEach(function (c) { Array.prototype.forEach.call(c.querySelectorAll('.ph'), function (im) { im.classList.add('go'); }); });
@@ -222,6 +223,24 @@
       }, { threshold: .3 });
       cols.forEach(function (c) { io.observe(c); });
     }
+  }
+
+  // пункты программы и карточки пожеланий: появляются по очереди, когда доходят до экрана
+  function reveal() {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.program li, .wish'));
+    if (calm || !('IntersectionObserver' in window)) return;
+    items.forEach(function (el) { el.classList.add('rv'); });
+    root.classList.add('rv-on');
+    var io = new IntersectionObserver(function (es) {
+      var n = 0;
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.style.setProperty('--d', (n++ * .15) + 's');
+        e.target.classList.add('in');
+      });
+    }, { threshold: .25, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
   }
 
   function spread(col) {

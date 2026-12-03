@@ -263,7 +263,7 @@ html.intro:not(.media) .torn { background-image: none; }
   .c-text2 { margin: 0; grid-column: 2; grid-row: 3; }
   .concept .collage { left: auto; margin: 0; }
   .col-b { grid-column: 1; grid-row: 3; justify-self: center; }
-  .wish-list { grid-template-columns: 1fr 1fr; max-width: 960px; gap: 32px; }
+  .wish-list { grid-template-columns: repeat(3, 1fr); max-width: 1120px; gap: 32px; }
   .wish { padding: 40px 48px; }
 }
 @media (min-width: 1700px) {
@@ -276,6 +276,10 @@ html.intro:not(.media) .torn { background-image: none; }
 .collage .ph { transition: none; }
 .collage .ph:not(.go) { opacity: 0; }
 .collage .ph.go { transition: transform 1.3s cubic-bezier(.16, .84, .3, 1) var(--d, 0s), opacity .45s ease var(--d, 0s); }
+/* пункты программы и пожелания проявляются по очереди при прокрутке */
+html.rv-on .rv { opacity: 0; transform: translateY(28px); transition: opacity .7s ease var(--d, 0s), transform .9s cubic-bezier(.2, .7, .3, 1) var(--d, 0s); }
+html.rv-on .rv.in { opacity: 1; transform: none; }
+
 /* лёгкое парение: своё свойство translate/rotate, не мешает transform разлёта */
 .float { animation: float var(--fd, 3.6s) ease-in-out var(--fl, 0s) infinite alternate; }
 .float:nth-of-type(2n) { --fd: 4.4s; --fl: -2s; --fa: -1; }
